@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthier Humanity — Expert Shortlist 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: linear-gradient(160deg, #f0f4ff 0%, #fafafa 50%, #fff8f4 100%);
+    min-height: 100vh;
+    padding-bottom: 48px;
+    color: #1a2a4a;
+  }
+  a { color: inherit; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a2a4a 0%, #2a5298 100%);
+    padding: 32px 32px 28px;
+    color: #fff;
+    margin-bottom: 28px;
+  }
+  .header-inner { max-width: 860px; margin: 0 auto; }
+  .header-label {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: #8ab4e8; margin-bottom: 8px; font-family: sans-serif;
+  }
+  .header h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .header p { color: #aac4e8; font-size: 14px; font-family: sans-serif; }
+
+  /* MAIN */
+  .main { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  /* SEARCH */
+  #search {
+    width: 100%; padding: 12px 18px; border-radius: 12px;
+    border: 1.5px solid #d0d8ee; font-size: 14px; margin-bottom: 16px;
+    font-family: sans-serif; outline: none;
+    background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: border-color 0.2s;
+  }
+  #search:focus { border-color: #2a5298; }
+
+  /* FILTER PILLS */
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .pill {
+    padding: 5px 14px; border-radius: 20px; border: none;
+    cursor: pointer; font-family: sans-serif; font-size: 11px;
+    font-weight: 700; background: #e8ecf8; color: #4a5a7a;
+    transition: all 0.15s; line-height: 1.4;
+  }
+  .pill:hover { background: #d0d8ee; }
+  .pill.active { background: #2a5298; color: #fff; }
+
+  /* COUNT */
+  #count { font-size: 13px; color: #888; font-family: sans-serif; margin-bottom: 16px; margin-top: -8px; }
+
+  /* CARD */
+  .card {
+    background: #fff; border-radius: 16px; padding: 24px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    border-left: 4px solid #2a5298;
+  }
+  .card-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, #2a5298 0%, #5b9bd5 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 16px;
+    font-family: sans-serif;
+  }
+  .card-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .flag { font-size: 22px; }
+  .card h2 { font-size: 17px; font-weight: 800; color: #1a2a4a; letter-spacing: -0.02em; }
+  .oneliner {
+    margin: 0 0 14px 0; font-size: 13.5px; color: #3a3a4a;
+    line-height: 1.65; font-style: italic;
+  }
+  .topics { margin-bottom: 14px; }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.03em;
+    color: #fff; margin-right: 4px; margin-bottom: 4px;
+    font-family: sans-serif; opacity: 0.92; }
+  .tag-pcsk9 { font-size: 12px !important; font-weight: 800 !important;
+    padding: 4px 13px !important; opacity: 1 !important;
+    box-shadow: 0 2px 6px rgba(192,57,43,0.35);
+    letter-spacing: 0.06em !important; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .info-box {
+    border-radius: 10px; padding: 10px 14px;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .info-box.email { background: #f0f4ff; }
+  .info-box.video { background: #fff4f0; }
+  .info-box.media { background: #f8f9fc; }
+  .info-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .info-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.07em; margin-bottom: 2px; font-family: sans-serif;
+  }
+  .info-box.email .info-label { color: #6677aa; }
+  .info-box.video .info-label { color: #aa6655; }
+  .info-box.media .info-label { color: #888; }
+  .email-text {
+    font-size: 11.5px; color: #2a5298; font-weight: 600;
+    word-break: break-all; cursor: pointer;
+    text-decoration: underline; text-decoration-style: dotted;
+    font-family: sans-serif;
+  }
+  .video-link {
+    font-size: 11.5px; color: #c0450a; font-weight: 600;
+    text-decoration: none; display: block; line-height: 1.4;
+    font-family: sans-serif;
+  }
+  .video-link:hover { text-decoration: underline; }
+  .media-text { font-size: 12px; color: #4a4a5a; line-height: 1.6; font-family: sans-serif; }
+  .hidden { display: none !important; }
+
+  /* EMPTY */
+  #empty { text-align: center; padding: 60px 20px; color: #aaa; font-family: sans-serif; display: none; }
+
+  /* FOOTER */
+  .footer { text-align: center; margin-top: 32px; color: #aaa; font-size: 11px; font-family: sans-serif; }
+
+  /* TOAST */
+  #toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #1a2a4a; color: #fff; padding: 10px 22px; border-radius: 24px;
+    font-family: sans-serif; font-size: 13px; font-weight: 600;
+    opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 999;
+  }
+  #toast.show { opacity: 1; }
+
+  @media (max-width: 560px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .header { padding: 24px 20px 20px; }
+    .header h1 { font-size: 22px; }
+    .card { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-label">Healthier Humanity — Guest Directory</div>
+    <h1>Expert Shortlist 2026</h1>
+    <p id="header-count">23 experts · All topics · All nationalities</p>
+  </div>
+</div>
+
+<div class="main">
+  <input type="text" id="search" placeholder="Search by name, specialty or keyword…" oninput="filterGuests()" />
+  <div class="filters" id="filters"></div>
+  <div id="count"></div>
+  <div id="cards"></div>
+  <div id="empty">No guests match your search.</div>
+  <div class="footer">Healthier Humanity · Alan Health · May 2026</div>
+</div>
+
+<div id="toast">✓ Email copied!</div>
+
+<script>
+const topicColors = {
+  "Nutrition":"#d4a853","Sport":"#e07b54","Longevity":"#9b72cf",
+  "Sleep":"#6c8ebf","Innovation":"#e8a87c","Mind":"#9ea7b8",
+  "Healthcare system":"#6eb5c0","Laughter":"#e8c4a0","Allergies":"#7cb87c",
+  "Smoking":"#a0a0a0","Translational medicine":"#5b9bd5","Future of medicine":"#5b9bd5",
+  "Intensive care":"#7a9ecf","Zen":"#c4b5a0","Aging":"#8b9dc3","GLP-1":"#c4b070",
+  "Degenerative disease":"#c47a9b","Menopause":"#c47a9b","Microbiome":"#7ab87a",
+  "Fertility":"#d4a870","Endometriosis":"#c47a9b","MSK":"#8fb8d0","Alcohol":"#c0a070",
+  "Sexuality":"#c47aaf","Hair Loss":"#c09060","Heart":"#e07070",
+  "Integrative biology":"#9b72cf","Hormones":"#c47aaf","Skin aging":"#d4af7a",
+  "Naturopathy":"#7ab87a","Teeth Health":"#c0b080","wearables":"#6eb5c0",
+  "canc":"#c47070","cancer":"#c47070","immunology":"#7a8fb8","physiotherapy":"#7ab8a0",
+  "Women health":"#c47aaf","PCSK9":"#c0392b","fasting":"#d4a853",
+  "Functional medicine":"#d4b070","Peptides":"#c09060","squeletal longevity":"#8b9dc3",
+  "walking":"#7ab87a"
+};
+
+const guests = [
+  {id:1,name:"Pr Vincenzo Castronovo",flag:"🇧🇪",
+   oneliner:"Cancer researcher and Professor of Biology at the University of Liège (Belgium) — turned functional medicine pioneer, with over 20,000 citations and 30 years studying how nutrition prevents cancer and reverses aging.",
+   topics:["Nutrition","Longevity","Functional medicine","Aging","cancer","Integrative biology"],
+   email:"v.castronovo@uliege.be",
+   video:"https://www.youtube.com/watch?v=GuXBKGfoA8M",
+   videoLabel:"\"The Mitochondria Expert\" — YouTube (Apr 2026)",
+   media:"Active on YouTube and conference circuit. Founder of NutriHealth and the NH by VC platform. Regular speaker at the Académie Royale de Médecine de Belgique. Featured at Festival Imagésanté."},
+  {id:2,name:"Dr Brigitte Raccah-Tebeka",flag:"🇫🇷",
+   oneliner:"Gynecologist and endocrinologist at Hôpital Robert-Debré (Assistance Publique–Hôpitaux de Paris) — France's leading clinical authority on hormonal contraception and menopause, co-author of the national reference textbooks on both subjects.",
+   topics:["Women health","Menopause","Hormones","Fertility","Sexuality"],
+   email:"brigitte.raccah-tebeka@aphp.fr",
+   video:"https://www.edimark.fr/auteurs/brigitte-raccah-tebeka",
+   videoLabel:"Edimark — gynecology congress presentations",
+   media:"Regular contributor to Edimark (La Lettre du Gynécologue) and Gynéco Online. Speaker at national gynecology congresses including InfoGyn and the European Society of Cardiology. Co-author with Plu-Bureau of France's reference books on contraception and menopause."},
+  {id:3,name:"Dr Odile Bagot",flag:"🇫🇷",
+   oneliner:"Gynecologist and university sexologist known as \"Mam Gynéco\" — bridges evidence-based gynecology with sexual health education, with bestselling books on menopause and women's desire.",
+   topics:["Women health","Menopause","Sexuality","Hormones"],
+   email:"contact via mam-gyneco.com",
+   video:"https://www.youtube.com/watch?v=rxyKdecG1vA",
+   videoLabel:"YouTube interview (May 2026) — menopause & sexuality",
+   media:"Active podcast guest on Turbulences and Ménopausées (Ausha). Large social media following as @mam_gyneco. Author of multiple bestselling books including Ménopause, pas de panique! Regular media presence on women's health."},
+  {id:4,name:"Dr Leslie Chelon",flag:"🇫🇷",
+   oneliner:"Medical gynecologist at Hôpital Paris Saint-Joseph and Sorella Care — specialist in perimenopause (the transition phase before menopause) and early midlife hormonal changes, cited in Le Monde and on LCP television.",
+   topics:["Women health","Menopause","Hormones","Longevity"],
+   email:"contact via hpsj.fr",
+   video:"https://podcast.ausha.co/asso-sopk",
+   videoLabel:"Podcast Asso'SOPK (Ausha) — perimenopause",
+   media:"Cited in Le Monde (December 2024). Featured in an LCP television report. Regular podcast guest on women's hormonal health. Practicing at Sorella Care, Paris."},
+  {id:5,name:"Pr Geneviève Plu-Bureau",flag:"🇫🇷",
+   oneliner:"Professor of Gynecology and biomathematics researcher at Hôpital Cochin–Port Royal (Assistance Publique–Hôpitaux de Paris) — the clinician-epidemiologist whose research defines how hormonal treatments affect cardiovascular risk in women.",
+   topics:["Women health","Menopause","Hormones","Heart","Fertility"],
+   email:"genevieve.plu-bureau@aphp.fr",
+   video:"https://www.agirpourlecoeurdesfemmes.com/conseil-administration/Genevieve-PLU-BUREAU",
+   videoLabel:"Agir pour le cœur des femmes — profile & presentations",
+   media:"Board member of the Agir pour le cœur des femmes (Acting for Women's Hearts) foundation. Co-author of national contraception and menopause guidelines. Frequent speaker at the European Society of Cardiology, the National College of French Gynecologists and Obstetricians (CNGOF), and international congresses."},
+  {id:6,name:"Dr Véronique Cayol",flag:"🇫🇷",
+   oneliner:"Gynecologist-obstetrician in private practice in Paris 6th — trained at Paris's top hospitals including Necker and Saint-Antoine, she advocates for a more respectful and holistic approach to women's health at every life stage, from fertility to menopause.",
+   topics:["Women health","Menopause","Fertility","Sexuality","Hormones"],
+   email:"contact via veroniquecayol-gyneco.paris",
+   video:"https://podcast.ausha.co/menopausees/la-menopause-n-est-pas-la-fin-de-la-feminite-avec-dr-veronique-cayol",
+   videoLabel:"Podcast Ménopausées (Ausha) — \"Menopause is not the end of femininity\" (2026)",
+   media:"Co-author of Ma ménopause (2026), a patient-focused guide written with journalist Isabelle Tepper. Guest on podcasts Turbulences and PROFANE (February 2025). Active on Instagram @dr.veronique.cayol. Formerly practicing at Hôpital Necker, Hôpital Saint-Antoine and Hôpital Tenon (Paris)."},
+  {id:7,name:"Dr Georges Mouton",flag:"🇧🇪",
+   oneliner:"Internationally recognised functional medicine doctor (Luxembourg, London, Brussels) — author of three books on functional medicine and the gut microbiome, treating elite athletes and chronic disease patients by addressing root causes rather than symptoms.",
+   topics:["Functional medicine","Nutrition","Microbiome","Longevity","Integrative biology"],
+   email:"contact@gmouton.com",
+   video:"https://theliberatedlifestyle.libsyn.com/podcast/006-the-liberated-lifestyle-interview-dr-georges-mouton",
+   videoLabel:"The Liberated Lifestyle Podcast — full interview",
+   media:"Active website gmouton.com with articles and interviews. Author of Ecosystem Medicine, Candida, and Ecosystem Earth. Speaker at the Australasian College of Nutritional and Environmental Medicine (ACNEM) and the British Society for Ecological Medicine (BSEM)."},
+  {id:8,name:"Pr Florence Trémollières",flag:"🇫🇷",
+   oneliner:"Professor and head of France's only dedicated university Menopause and Bone Disease Centre at Toulouse University Hospital — the national reference expert on osteoporosis prevention, bone longevity and menopause management.",
+   topics:["Women health","Menopause","Hormones","squeletal longevity","Aging"],
+   email:"tremollieres.f@chu-toulouse.fr",
+   video:"https://www.edimark.fr/auteurs/florence-tremollieres",
+   videoLabel:"Edimark — gynecology congress presentations",
+   media:"Invited speaker at every major menopause and osteoporosis congress in France and Europe including the Research Group on Osteoporosis (GRIO), the International Menopause Society (IMS), and the European Society of Cardiology. Author of clinical guidelines on hormone replacement therapy and bone health."},
+  {id:9,name:"Dr Stéphane Résimont",flag:"🇧🇪",
+   oneliner:"Functional and anti-aging medicine doctor (graduate of the Free University of Brussels, 30+ years in practice) — integrates hormone optimisation, mitochondrial health and precision nutrition to improve biological age markers in clinical practice.",
+   topics:["Functional medicine","Longevity","Hormones","Aging","Nutrition","Integrative biology"],
+   email:"contact via sante360.com",
+   video:"https://www.youtube.com/watch?v=HYZPEx1btCo",
+   videoLabel:"Biomécanique Podcast #258 — \"Hormonal collapse\" (Dec 2024)",
+   media:"Host of the Santé 360 podcast (weekly). Active YouTube channel. Regular speaker at functional medicine conferences in Belgium and France. Author of multiple books on hormone optimisation and longevity."},
+  {id:10,name:"Pr Boris Hansel",flag:"🇫🇷",
+   oneliner:"Professor of Endocrinology and cardiometabolic specialist at Hôpital Lariboisière (Assistance Publique–Hôpitaux de Paris) — researcher on diabetes, obesity and lipids who bridges precision prevention with accessible public health communication.",
+   topics:["Nutrition","GLP-1","Heart","Longevity","wearables","Innovation"],
+   email:"boris.hansel@aphp.fr",
+   video:"https://www.edimark.fr/auteurs/boris-hansel",
+   videoLabel:"Edimark — endocrinology and metabolic congress talks",
+   media:"Active media presence on metabolic health, obesity and glucagon-like peptide-1 (GLP-1) therapies. Regular contributor to Le Quotidien du Médecin and Medscape France. Speaker at the French Society of Endocrinology (SFE) and European Society of Cardiology congresses."},
+  {id:11,name:"Pr François Carré",flag:"🇫🇷",
+   oneliner:"Emeritus Professor of Cardiovascular Physiology and sports cardiologist at Rennes University Hospital — France's most vocal campaigner against sedentary behaviour, Prix Jean Bernard 2022 from the Fondation pour la Recherche Médicale (Foundation for Medical Research), co-founder of the National Sedentary Behaviour Observatory.",
+   topics:["Sport","walking","Longevity","Heart","Aging"],
+   email:"francois.carre@univ-rennes1.fr",
+   video:"https://www.ameli.fr/medecin/actualites/bouger-c-est-bon-pour-la-sante-le-podcast-dedie-l-activite-physique-de-l-assurance-maladie",
+   videoLabel:"Assurance Maladie Podcast — \"Moving is good for your health\" (2024)",
+   media:"Regular on France Inter and France Télévisions (Télématin). Expert contributor to the 5th National Nutrition and Health Plan (2025). Testified before the French Senate. Over 200 publications."},
+  {id:12,name:"Pr Martine Duclos",flag:"🇫🇷",
+   oneliner:"Professor of Sport Medicine and Endocrinology at Clermont-Ferrand University Hospital — founder of the National Observatory of Physical Activity and Sedentary Behaviour (ONAPS), scientific advisor to the French Ministry of Sport.",
+   topics:["Sport","walking","Longevity","Aging","Nutrition","Healthcare system"],
+   email:"martine.duclos@uca.fr",
+   video:"https://podcast.ausha.co/generation-qanopee/63-martine-duclos-pr-me-decin-du-sport-bougez-vous-c-a-fait-tellement-de-bien",
+   videoLabel:"Génération QANOPÉE Podcast (2024) — full interview",
+   media:"President of ONAPS (the observatory she founded in 2015). Scientific advisor to the French Ministry of Sport. Regular contributor to Le Quotidien du Médecin. Co-author of the landmark 2019 Institut National de la Santé et de la Recherche Médicale (INSERM) report on physical activity benefits."},
+  {id:13,name:"Pr Thierry Passeron",flag:"🇫🇷",
+   oneliner:"Professor of Dermatology at Nice University Hospital and Institut National de la Santé et de la Recherche Médicale (INSERM) — the scientist who coined the concept of the \"skin aging exposome\" (all environmental factors that age your skin), with 400+ publications and 16 patents.",
+   topics:["Skin aging","Aging","Longevity","Innovation","cancer"],
+   email:"passeron.t@chu-nice.fr",
+   video:"https://www.youtube.com/watch?v=ftUM55H9yT0",
+   videoLabel:"Journées Dermatologiques Paris — skin aging lecture",
+   media:"400+ publications, 16 patents. Co-author of the landmark 'Skin Aging Exposome' paper (Journal of Dermatological Science, 2017). Speaker at the International Master Course on Aging Science (IMCAS) and the European Academy of Dermatology and Venereology (EADV). Co-founder of the Skin Excellence platform."},
+  {id:14,name:"Dr Jean-Marc Lemaitre",flag:"🇫🇷",
+   oneliner:"Research Director at Institut National de la Santé et de la Recherche Médicale (INSERM) in Montpellier — demonstrated in 2011 that cellular aging is reversible by reprogramming centenarian cells back to a stem-cell state, author of Guérir la vieillesse and Décider de son âge.",
+   topics:["Longevity","Aging","Integrative biology","Innovation","Future of medicine"],
+   email:"jean-marc.lemaitre@inserm.fr",
+   video:"https://www.youtube.com/watch?v=rtKSGEN1tqQ",
+   videoLabel:"TEDxValenciennes — \"Stop aging: utopia or reality?\"",
+   media:"TEDx speaker. Interviewed on Télématin (France 2) in 2022. Guest on Vlan! Podcast episode 332. Featured in an Arte TV documentary. Author of Guérir la vieillesse (2022) and Décider de son âge (Allary, 2024)."},
+  {id:15,name:"Pr Helen Hobbs",flag:"🇺🇸",
+   oneliner:"Howard Hughes Medical Institute (HHMI) Investigator and Professor at UT Southwestern (Texas) — co-discovered that people born with a naturally inactive PCSK9 gene have an 88% lower lifetime risk of heart attack, directly inspiring a new class of cholesterol drugs and now gene-editing therapies.",
+   topics:["PCSK9","Heart","Longevity","Aging","Integrative biology"],
+   email:"helen.hobbs@utsouthwestern.edu",
+   video:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4607136/",
+   videoLabel:"Journal of Clinical Investigation — career interview",
+   media:"Breakthrough Prize in Life Sciences (2016). Grand Prix Lefoulon-Delalande 2018 (€600,000, shared with Boileau). Member of the National Academy of Medicine and National Academy of Sciences. Founder of the Dallas Heart Study (6,000+ participants)."},
+  {id:16,name:"Pr Catherine Boileau",flag:"🇫🇷",
+   oneliner:"Emeritus Professor of Genetics at Université Paris Cité and Institut National de la Santé et de la Recherche Médicale (INSERM) — the French scientist who co-discovered the PCSK9 gene in 2003, a finding that launched a multi-billion-dollar drug class and the current gene-editing revolution in heart disease.",
+   topics:["PCSK9","Heart","Longevity","Aging"],
+   email:"catherine.boileau@inserm.fr",
+   video:"https://www.inserm.fr/recherche-inserm/portraits-chercheurs/tetes-chercheuses/catherine-boileau-exploratrice-hypercholesterolemie-familiale",
+   videoLabel:"INSERM Portrait video — \"The explorer of familial hypercholesterolaemia (an inherited condition causing very high cholesterol)\"",
+   media:"Grand Prix Scientifique 2018 Lefoulon-Delalande (€600,000). Co-author of the original PCSK9 paper in Nature Genetics (2003). Member of the Académie Nationale de Médecine."},
+  {id:17,name:"Pr Éric Bruckert",flag:"🇫🇷",
+   oneliner:"Former Head of Endocrinology and Cardiovascular Prevention at Pitié-Salpêtrière Hospital (Assistance Publique–Hôpitaux de Paris) — France's foremost clinical authority on familial hypercholesterolaemia (an inherited condition causing very high cholesterol) and PCSK9 inhibitors, with over 1,000 publications.",
+   topics:["PCSK9","Heart","Longevity","Aging","Nutrition"],
+   email:"eric.bruckert@aphp.fr",
+   video:"https://francais.medscape.com/voirarticle/3600865",
+   videoLabel:"Medscape France — PCSK9 inhibitors interview",
+   media:"Over 1,000 publications, 450+ in international journals. Former President of the French Society of Atherosclerosis. Regular contributor to Medscape France, Le Quotidien du Médecin, and Edimark. Author of multiple books on cholesterol for the general public."},
+  {id:18,name:"Pr Bertrand Cariou",flag:"🇫🇷",
+   oneliner:"Professor of Endocrinology and Director of the Institut du Thorax at Nantes University Hospital — cardiometabolic researcher in the international Leducq PCSK9 network, leading MEDITWIN: the world's first cardiovascular digital twin project, in partnership with Dassault Systèmes.",
+   topics:["PCSK9","Heart","Longevity","Innovation","wearables","Future of medicine"],
+   email:"bertrand.cariou@univ-nantes.fr",
+   video:"https://www.institutduthorax.org",
+   videoLabel:"Institut du Thorax — public lectures and conferences",
+   media:"Partner of the Trans-Atlantic Leducq Network on PCSK9. Principal investigator of MEDITWIN (Dassault Systèmes cardiovascular digital twin). Publications in the New England Journal of Medicine (NEJM), Circulation, and the Journal of Clinical Endocrinology and Metabolism (JCEM). Speaker at the European Society of Cardiology, the French Society of Endocrinology (SFE), and the American Heart Association (AHA)."},
+  {id:19,name:"Dr Federica Amati",flag:"🇬🇧🇮🇹",
+   oneliner:"Head Nutritionist at ZOE (the world's largest personalised nutrition platform) and Nutrition researcher at Imperial College London — Sunday Times bestselling author whose work on the PREDICT study (15,000+ participants) showed that two people can have completely different metabolic responses to the same food.",
+   topics:["Nutrition","fasting","Longevity","Microbiome","Women health","Aging"],
+   email:"f.amati@imperial.ac.uk",
+   video:"https://zoe.com/learn/podcast-foods-for-every-stage-of-life",
+   videoLabel:"ZOE Science & Nutrition Podcast — \"Foods for every stage of life\" (Apr 2024)",
+   media:"ZOE YouTube channel (851,000 subscribers). Sunday Times bestseller Every Body Should Know This (2024) and Recipes for a Better Menopause. Regular in BBC, The Times, and The Guardian. Registered Nutritionist (Association for Nutrition, AfN)."},
+  {id:20,name:"Pr David Jacobi",flag:"🇫🇷",
+   oneliner:"Professor of Nutrition and chronometabolism researcher (the science of how meal timing affects your body clock) at Nantes University Hospital — trained at Harvard, he studies why when you eat matters as much as what you eat for long-term metabolic health.",
+   topics:["fasting","Nutrition","Longevity","Aging","Hormones","Sport"],
+   email:"david.jacobi@univ-nantes.fr",
+   video:"https://www.institutduthorax.org/actu/jeune-intermittent-les-hormones-se-mettent-a-table/",
+   videoLabel:"Institut du Thorax — \"Intermittent fasting: hormones at the table\" lecture",
+   media:"Keynote speaker at the French Society of Endocrinology (2022). Public lecture at the French Association for Research and Education on Obesity (AFERO, 2024, Nantes). Featured in Institut National de la Santé et de la Recherche Médicale (INSERM) Magazine."},
+  {id:21,name:"Pr Gabriel Perlemuter",flag:"🇫🇷",
+   oneliner:"Professor and Head of Hepato-Gastroenterology and Nutrition at Hôpital Antoine-Béclère (Assistance Publique–Hôpitaux de Paris) — France's leading clinician-researcher on intermittent fasting, the gut microbiome, and metabolic liver disease.",
+   topics:["fasting","Nutrition","Longevity","Microbiome","Aging"],
+   email:"gabriel.perlemuter@aphp.fr",
+   video:"https://podcast.ausha.co/dialogues-par-fabrice-midal/gabriel-perlemuter-dialogue-195",
+   videoLabel:"Dialogues par Fabrice Midal — \"Metabolism, fasting, health\" (Oct 2025)",
+   media:"Bestselling author of Les Pouvoirs cachés du foie (The Hidden Powers of the Liver) and Jeûner en mangeant (Flammarion, 2024). Guest on Métamorphose Podcast episode 529. Corresponding member of the Académie Nationale de Médecine. Director of the Institut National de la Santé et de la Recherche Médicale (INSERM) team \"Microbiome and Liver Diseases\"."},
+  {id:22,name:"Dr Gérald Kierzek",flag:"🇫🇷",
+   oneliner:"Emergency physician at Hôtel-Dieu Hospital (Assistance Publique–Hôpitaux de Paris), holding an MD (Doctor of Medicine), PhD and a Master of Public Health (MPH) — France's most-watched medical communicator, with a daily slot on France 2's Télématin and the role of medical director at Doctissimo.",
+   topics:["Healthcare system","Innovation","Future of medicine","Intensive care"],
+   email:"contact via docteurkierzek.fr",
+   video:"https://www.youtube.com/watch?v=sIvkhKLtHWQ",
+   videoLabel:"Who's Who Le Média — 5 questions to Gérald Kierzek (Nov 2024)",
+   media:"Daily on France 2 (Télématin) and France Bleu. Medical Director of Doctissimo (50-expert editorial committee). Over 105,000 Twitter followers. Author of Deyrolle Leçons d'anatomie (Albin Michel). Led a ministerial fact-finding mission in 2017 during the Lévothyrox drug scandal."},
+  {id:23,name:"Pr David Boccara",flag:"🇫🇷",
+   oneliner:"Professor of Plastic and Reconstructive Surgery at Hôpital Saint-Louis (Assistance Publique–Hôpitaux de Paris) and Institut National de la Santé et de la Recherche Médicale (INSERM) researcher — became the official INSERM spokesperson on the safety risks of peptide therapies in 2026.",
+   topics:["Skin aging","Peptides","Aging","Longevity","Innovation"],
+   email:"david.boccara@aphp.fr",
+   video:"https://prdavidboccara.com",
+   videoLabel:"prdavidboccara.com — contact and media hub",
+   media:"France Info spokesperson on peptide safety (February 2026). Interview on Medscape France (March 2026). Practice at the Hôpital Saint-Louis burns and plastic surgery reference centre."}
+];
+
+let activeTopics = [];
+let searchTerm = "";
+
+function getTopicColor(t){ return topicColors[t]||"#888"; }
+
+function buildFilters(){
+  const all=[...new Set(guests.flatMap(g=>g.topics))].sort();
+  const container=document.getElementById("filters");
+  const allBtn=document.createElement("button");
+  allBtn.className="pill active";
+  allBtn.id="pill-all";
+  allBtn.textContent=`All (${guests.length})`;
+  allBtn.onclick=()=>{activeTopics=[];document.querySelectorAll(".pill").forEach(p=>{p.classList.remove("active");p.style.background="";p.style.color="";});allBtn.classList.add("active");filterGuests();};
+  container.appendChild(allBtn);
+  all.forEach(t=>{
+    const count=guests.filter(g=>g.topics.includes(t)).length;
+    const btn=document.createElement("button");
+    btn.className="pill";
+    btn.setAttribute("data-topic",t);
+    btn.textContent=`${t} (${count})`;
+    btn.onclick=()=>{
+      const idx=activeTopics.indexOf(t);
+      if(idx>-1){
+        activeTopics.splice(idx,1);
+        btn.style.background="";
+        btn.style.color="";
+        btn.classList.remove("active");
+      } else {
+        activeTopics.push(t);
+        btn.style.background=getTopicColor(t);
+        btn.style.color="#fff";
+        btn.classList.add("active");
+      }
+      const allBtn=document.getElementById("pill-all");
+      if(activeTopics.length===0){allBtn.classList.add("active");}
+      else{allBtn.classList.remove("active");}
+      filterGuests();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function renderCards(list){
+  const container=document.getElementById("cards");
+  container.innerHTML="";
+  list.forEach(g=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`
+      <div class="card-header">
+        <div class="avatar">${g.id}</div>
+        <div style="flex:1">
+          <div class="card-name-row">
+            <span class="flag">${g.flag}</span>
+            <h2>${g.name}</h2>
+          </div>
+        </div>
+      </div>
+      <p class="oneliner">${g.oneliner}</p>
+      <div class="topics">${g.topics.map(t=>`<span class="tag${t==='PCSK9'?' tag-pcsk9':''}" style="background:${getTopicColor(t)}">${t}</span>`).join("")}</div>
+      <div class="info-grid">
+        <div class="info-box email">
+          <span class="info-icon">✉️</span>
+          <div style="flex:1;min-width:0">
+            <div class="info-label">Email</div>
+            <div class="email-text" onclick="copyEmail('${g.email}',this)" title="Click to copy">${g.email}</div>
+          </div>
+        </div>
+        <div class="info-box video">
+          <span class="info-icon">▶️</span>
+          <div>
+            <div class="info-label">Watch / Listen</div>
+            <a class="video-link" href="${g.video}" target="_blank" rel="noopener">${g.videoLabel} ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="info-box media" style="display:flex;gap:8px">
+        <span class="info-icon">📡</span>
+        <div>
+          <div class="info-label">Media Presence</div>
+          <p class="media-text">${g.media}</p>
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function filterGuests(){
+  searchTerm=document.getElementById("search").value.toLowerCase();
+  const filtered=guests.filter(g=>{
+    const matchSearch=!searchTerm||
+      g.name.toLowerCase().includes(searchTerm)||
+      g.oneliner.toLowerCase().includes(searchTerm)||
+      g.topics.some(t=>t.toLowerCase().includes(searchTerm))||
+      g.media.toLowerCase().includes(searchTerm);
+    const matchTopic=activeTopics.length===0||activeTopics.some(t=>g.topics.includes(t));
+    return matchSearch&&matchTopic;
+  });
+  renderCards(filtered);
+  const countEl=document.getElementById("count");
+  const emptyEl=document.getElementById("empty");
+  if(searchTerm||activeTopics.length>0){
+    countEl.textContent=`${filtered.length} guest${filtered.length!==1?"s":""} matching${activeTopics.length>0?" topic(s) \""+activeTopics.join(", ")+"\"":""}${searchTerm?" \""+searchTerm+"\"":""}`;
+    countEl.style.display="block";
+  } else {
+    countEl.style.display="none";
+  }
+  emptyEl.style.display=filtered.length===0?"block":"none";
+}
+
+function copyEmail(email,el){
+  if(email.startsWith("contact")){
+    showToast("Visit website to contact");return;
+  }
+  navigator.clipboard.writeText(email).then(()=>{
+    const orig=el.textContent;
+    el.textContent="✓ Copied!";
+    showToast("✓ Email copied!");
+    setTimeout(()=>el.textContent=orig,1500);
+  });
+}
+
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2000);
+}
+
+buildFilters();
+renderCards(guests);
+</script>
+</body>
+</html>
