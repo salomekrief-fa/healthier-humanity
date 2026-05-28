@@ -357,7 +357,7 @@ function buildFilters(){
   allBtn.className="pill active";
   allBtn.id="pill-all";
   allBtn.textContent=`All (${guests.length})`;
-  allBtn.onclick=()=>{activeTopics=[];document.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));allBtn.classList.add("active");filterGuests();};
+  allBtn.onclick=()=>{activeTopics=[];document.querySelectorAll(".pill").forEach(p=>{p.classList.remove("active");p.style.background="";p.style.color="";});allBtn.classList.add("active");filterGuests();};
   container.appendChild(allBtn);
   all.forEach(t=>{
     const count=guests.filter(g=>g.topics.includes(t)).length;
@@ -366,11 +366,21 @@ function buildFilters(){
     btn.setAttribute("data-topic",t);
     btn.textContent=`${t} (${count})`;
     btn.onclick=()=>{
-      document.getElementById("pill-all").classList.remove("active");
       const idx=activeTopics.indexOf(t);
-      if(idx>-1){activeTopics.splice(idx,1);btn.classList.remove("active");}
-      else{activeTopics.push(t);btn.style.background=getTopicColor(t);btn.style.color="#fff";btn.classList.add("active");}
-      if(activeTopics.length===0){document.getElementById("pill-all").classList.add("active");}
+      if(idx>-1){
+        activeTopics.splice(idx,1);
+        btn.style.background="";
+        btn.style.color="";
+        btn.classList.remove("active");
+      } else {
+        activeTopics.push(t);
+        btn.style.background=getTopicColor(t);
+        btn.style.color="#fff";
+        btn.classList.add("active");
+      }
+      const allBtn=document.getElementById("pill-all");
+      if(activeTopics.length===0){allBtn.classList.add("active");}
+      else{allBtn.classList.remove("active");}
       filterGuests();
     };
     container.appendChild(btn);
